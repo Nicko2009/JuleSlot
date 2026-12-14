@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juleroulette</title>
+<link rel="stylesheet" href="/css/rulet.css">
+</head>
+<body>
+
+<nav class="meny">
+  <a href="/html/index.html">🏠 Hjem</a>
+</nav>
+
+<h1>🎄 Jule roulette 🎄</h1>
+<p>Saldo: <b id="saldo">1000</b> · Innsats: <b id="innsats">0</b></p>
+
+<div id="hjulWrap">
+  <div id="peker"></div>
+  <div id="hjulRot">
+    <svg id="hjul" viewBox="0 0 300 300"></svg>
+  </div>
+</div>
+
+<p id="melding">Velg brikke og klikk på feltet du vil satse på.</p>
+
+<div id="bord"></div>
+<div id="brikker"></div>
+
+<button id="spinn">SPINN</button>
+<button id="fjern">Fjern alt</button>
+<button id="fyll">+500</button>
+
+<div id="snø"></div>
+
+<script src="/javascript/rollett.js"></script>
+</body>
+</html>
