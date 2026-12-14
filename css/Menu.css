@@ -1,5 +1,4 @@
 
-/* GENERELT */
 * {
     box-sizing: border-box;
 }
@@ -11,7 +10,7 @@ body {
     font-family: Georgia, serif;
 }
 
-/* BILDE OG BANNER */
+
 .banner-container {
     position: relative;
     width: 100%;
@@ -24,7 +23,7 @@ body {
     display: block;
 }
 
-/* GJENNOMSIKTIGE KNAPPER */
+
 .usynlig-knapp {
     position: absolute;
     top: 3%;
@@ -36,37 +35,34 @@ body {
     z-index: 10;
 }
 
-/* HJEM */
+
 .hjem {
     left: 38%;
     width: 9%;
 }
 
-/* SLOTS */
+
 .slots {
     left: 48%;
     width: 10%;
 }
 
-/* ROULETTE */
+
 .roulette {
     left: 58%;
     width: 11%;
 }
 
-/* BONUSER */
 .bonuser {
     left: 70%;
     width: 11%;
 }
 
-/* LOGG INN */
 .login {
     left: 83%;
     width: 12%;
 }
 
-/* LITT HOVER-EFFEKT */
 .usynlig-knapp:hover {
     background: rgba(255, 215, 0, 0.08);
 }
