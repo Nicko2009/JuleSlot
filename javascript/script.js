@@ -1,14 +1,14 @@
 const symbols = [
-    { name: "7", img: "img/7.png", points: 30 },
-    { name: "Lilla BAR", img: "img/Lilla Bar.png", points: 25 },
-    {name: "GUL BAR", img: "img/Gul Bar.png", points: 20 },
-    {name: "GRØNN BAR", img: "img/Grønn Bar.png", points: 15 },
-    {name: "GRÅ BAR", img: "img/Grå Bar.png", points: 10 },
+    { name: "7", img: "/images/7.png", points: 30 },
+    { name: "Lilla BAR", img: "/images/Bar lilla.png", points: 25 },
+    {name: "GUL BAR", img: "/images/Bar gul 1.png", points: 20 },
+    {name: "GRØNN BAR", img: "/images/Bar grønn.png", points: 15 },
+    {name: "GRÅ BAR", img: "/images/Bar grå.png", points: 10 },
 ]
 
-const spinButton = document.getElementById("spin-button");
-const result = document.getElementById("result");
-const balance = document.getElementById("balance");
+const spinButton = document.getElementById("spinButton");
+const resultText = document.getElementById("result");
+const balanceText = document.getElementById("balance");
 
 let currentBalance = 0;
 
@@ -21,5 +21,22 @@ const paylines = [
     [2, 5, 8]
     [0, 4, 8],
     [2, 4, 6]
-    [0, 4, 2],
 ];
+
+function spin() {
+    const result = [];
+
+    for (let i = 0; i < 9; i++) {
+        const randomIndex = Math.floor(Math.random() * symbols.length);
+
+        const selectedSymbol = symbols[randomIndex];
+        result.push(selectedSymbol);
+        
+        const slot = document.getElementById("slot" + (i + 1));
+        slot.innerHTML = `<img src="${selectedSymbol.img}" alt="${selectedSymbol.name}">`; 
+    }
+    
+    checkPaylines(result);
+}
+
+spinButton.addEventListener("click", spin);
