@@ -53,10 +53,8 @@ body > p {
     background-color: white;
     border: 4px solid #ffd700;
     border-radius: 12px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
     overflow: hidden;
+    position: relative;
 }
 
 .slot img {
@@ -64,20 +62,18 @@ body > p {
     height: 100%;
     object-fit: contain;
 }
-
-.slot.spin {
-    animation: spinDown 0.15s linear infinite;
+.reel {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    will-change: transform;
 }
-@keyframes spinDown {
-    0% {
-        transform: translateY(-100%);
-    }
-
-    100% {
-        transform: translateY(100%);
-    }
+.reel img {
+    width: 100%;
+    height: 97px;
+    flex-shrink: 0;
+    object-fit: contain;
 }
-
 
 button {
     margin-top: 25px;
