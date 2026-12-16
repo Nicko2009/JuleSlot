@@ -56,11 +56,7 @@ function animateSpin(i, selectedSymbol, symbolHeight, symbolsPerReel) {
         const reel = document.createElement("div");
         reel.className = "reel";
 
-        const finalImg = document.createElement("img");
-        finalImg.src = selectedSymbol.img;
-        finalImg.alt = selectedSymbol.name;
-
-        reel.appendChild(finalImg);
+       
 
         for (let j = 0; j < symbolsPerReel; j++) {
 
@@ -73,9 +69,16 @@ function animateSpin(i, selectedSymbol, symbolHeight, symbolsPerReel) {
             reel.appendChild(img);
         }
 
+    
+        
+
+        const finalImg = document.createElement("img");
+        finalImg.src = selectedSymbol.img;
+        finalImg.alt = selectedSymbol.name;
+        reel.appendChild(finalImg);
+
         slot.innerHTML = "";
         slot.appendChild(reel);
-
         const distance = symbolsPerReel * symbolHeight;
         const duration = 2200 + (i % 3) * 700;
 
@@ -85,9 +88,9 @@ function animateSpin(i, selectedSymbol, symbolHeight, symbolsPerReel) {
             { transform: "translateY(0)" }
              ],
             {
-            duration: duration,
-            easing: "cubic-bezier(0.12, 0.7, 0.2, 1)",
-            fill: "forwards"
+                duration: duration,
+                easing: "cubic-bezier(0.12, 0.7, 0.2, 1)",
+                fill: "forwards"
             }
         ).onfinish = () => {
             reel.style.transform = "translateY(0)";

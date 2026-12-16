@@ -40,19 +40,24 @@ body > p {
 }
 
 .slots {
-    display: flex;
-    justify-content: center;
-    gap: 10px;
-    margin: 10px 0;
-    
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 97px);
+    gap: 0;
+    margin: 10px auto;
+    background-color: white;
+    border: 5px solid #ffd700;
+    border-radius: 12px;
+    overflow: hidden;
+    width: 315px;
 }
 
 .slot {
-    width: 105px;
-    height: 105px;
-    background-color: white;
-    border: 4px solid #ffd700;
-    border-radius: 12px;
+    width: 100%;
+    height: 97px;
+    background-color: transparent;
+    border: none;
+    border-radius: 0;
     overflow: hidden;
     position: relative;
 }
@@ -62,6 +67,8 @@ body > p {
     height: 100%;
     object-fit: contain;
 }
+
+
 .reel {
     display: flex;
     flex-direction: column;
