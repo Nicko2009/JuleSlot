@@ -9,8 +9,9 @@ const symbols = [
 const spinButton = document.getElementById("spinButton");
 const resultText = document.getElementById("result");
 const balanceText = document.getElementById("balance");
+const betAmount = document.getElementById("betAmount");
 
-let currentBalance = 0;
+let currentBalance = 200;
 
 const paylines = [
     [0, 1, 2], [3, 4, 5], [6, 7, 8],   
@@ -22,6 +23,18 @@ const paylines = [
 async function spin() {
 
     spinButton.disabled = true;
+
+    const bet = Number(betAmount.value);
+
+    if (bet > currentBalance || bet < 0) {
+        resultText.textContent = "Du har ikke nok saldo!";
+        spinButton.disabled = false;
+        return;
+    }
+
+    currentBalance -= bet;
+    balanceText.textContent = currentBalance;
+
     const result = [];
 
     const symbolHeight = 97;
@@ -70,8 +83,7 @@ function animateSpin(i, selectedSymbol, symbolHeight, symbolsPerReel) {
             reel.appendChild(img);
         }
 
-    
-        
+
 
         const finalImg = document.createElement("img");
         finalImg.src = selectedSymbol.img;
@@ -102,8 +114,12 @@ function animateSpin(i, selectedSymbol, symbolHeight, symbolsPerReel) {
 
 function checkPaylines(results) {
 
+    console.log(results.map(symbol => symbol.name));
+
     let pointsThisSpin = 0;
     let winningLines = 0;
+
+    const betAmount = document.getElementById("betAmount");
 
     paylines.forEach((line) => {
 
@@ -113,6 +129,7 @@ function checkPaylines(results) {
 
         if (first.name === second.name && second.name === third.name) {
 
+            console.log("VINNERLINJE:", line);
             pointsThisSpin += first.points;
             winningLines++;
         }
