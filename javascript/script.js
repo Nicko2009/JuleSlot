@@ -14,7 +14,7 @@ let currentBalance = 0;
 const paylines = [
     [0, 1, 2], [3, 4, 5], [6, 7, 8],   
     [0, 1, 5], [0, 4, 5], [6, 7, 5],   
-    [3, 7, 8],[3, 4, 8]
+    [3, 7, 8],[3, 4, 8],
     [0, 4, 8], [6, 4, 2]               
 ];
 
@@ -83,7 +83,7 @@ function animateSpin(i, selectedSymbol, symbolHeight, symbolsPerReel) {
         [
             { transform: `translateY(-${distance}px)` },
             { transform: "translateY(0)" }
-            ],
+             ],
             {
             duration: duration,
             easing: "cubic-bezier(0.12, 0.7, 0.2, 1)",
@@ -114,6 +114,9 @@ function checkPaylines(results) {
         }
     });
 
+    currentBalance += pointsThisSpin;
+    balanceText.textContent =  + currentBalance;
+    
     if (winningLines > 0) {
         resultText.textContent = "Du fikk " + winningLines + " treff og " + pointsThisSpin + " poeng!";
     } else {
