@@ -11,6 +11,7 @@ const resultText = document.getElementById("result");
 const balanceText = document.getElementById("balance");
 
 let currentBalance = 0;
+
 const paylines = [
     [0, 1, 2], [3, 4, 5], [6, 7, 8],   
     [0, 1, 5], [0, 4, 5], [6, 7, 5],   

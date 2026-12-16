@@ -111,3 +111,19 @@ button:hover {
     font-size: 25px;
     font-weight: bold;
 }
+.bet select {
+    width: 60px;
+    padding: 8px;
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
+    border: 2px solid #ffd700;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.innsats {
+    
+    margin-top: 105px;
+    font-size: 20px;
+    color: #080808;
+}
