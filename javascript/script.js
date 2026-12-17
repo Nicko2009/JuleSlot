@@ -47,59 +47,60 @@ async function spin() {
     }
 
 await Promise.all([
-    animateSpin(0, result[0], symbolHeight, symbolsPerReel),
-    animateSpin(1, result[1], symbolHeight, symbolsPerReel),
-    animateSpin(2, result[2], symbolHeight, symbolsPerReel),
-    animateSpin(3, result[3], symbolHeight, symbolsPerReel),
-    animateSpin(4, result[4], symbolHeight, symbolsPerReel),
-    animateSpin(5, result[5], symbolHeight, symbolsPerReel),
-    animateSpin(6, result[6], symbolHeight, symbolsPerReel),
-    animateSpin(7, result[7], symbolHeight, symbolsPerReel),
-    animateSpin(8, result[8], symbolHeight, symbolsPerReel)
-]);
+        animateSpin(0, [result[0], result[3], result[6]], symbolHeight, symbolsPerReel),
+        animateSpin(1, [result[1], result[4], result[7]], symbolHeight, symbolsPerReel),
+        animateSpin(2, [result[2], result[5], result[8]], symbolHeight, symbolsPerReel)
+    ]);
+
     checkPaylines(result);
     spinButton.disabled = false;
 }
 
 
-function animateSpin(i, selectedSymbol, symbolHeight, symbolsPerReel) {
-
+function animateSpin(i, selectedSymbols, symbolHeight, symbolsPerReel) {
     return new Promise((resolve) => {
 
-        const slot = document.getElementById("slot" + (i + 1));
+        const slot = document.getElementById("reel" + (i + 1));
         const reel = document.createElement("div");
         reel.className = "reel";
 
-       
+        selectedSymbols.forEach((symbol) => {
+            const cell = document.createElement("div");
+            cell.className = "slot";
+
+            const img = document.createElement("img");
+            img.src = symbol.img;
+            img.alt = symbol.name;
+
+            cell.appendChild(img);
+            reel.appendChild(cell);
+        });
 
         for (let j = 0; j < symbolsPerReel; j++) {
-
             const randomSymbol = symbols[Math.floor(Math.random() * symbols.length)];
+
+            const cell = document.createElement("div");
+            cell.className = "slot";
 
             const img = document.createElement("img");
             img.src = randomSymbol.img;
             img.alt = randomSymbol.name;
 
-            reel.appendChild(img);
+            cell.appendChild(img);
+            reel.appendChild(cell);
         }
-
-
-
-        const finalImg = document.createElement("img");
-        finalImg.src = selectedSymbol.img;
-        finalImg.alt = selectedSymbol.name;
-        reel.appendChild(finalImg);
 
         slot.innerHTML = "";
         slot.appendChild(reel);
-        const distance = symbolsPerReel * symbolHeight;
-        const duration = 2200 + (i % 3) * 700;
 
-     reel.animate(
-        [
-            { transform: `translateY(-${distance}px)` },
-            { transform: "translateY(0)" }
-             ],
+        const distance = symbolsPerReel * symbolHeight;
+        const duration = 2200 + i * 700;
+
+        reel.animate(
+            [
+                { transform: `translateY(-${distance}px)` },
+                { transform: "translateY(0)" }
+            ],
             {
                 duration: duration,
                 easing: "cubic-bezier(0.12, 0.7, 0.2, 1)",
